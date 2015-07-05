@@ -1,4 +1,10 @@
-# Getting Started
+# Getting Started with version 1.0
+
+Version 1 of the FlexTimer library is meant for the Arduino environment. It is extremely simple, yet powerful. It's aim is to facilitate the handling of repeating tasks, and do this in an elegant way.
+
+"Version 1" has a limited set of functionalities, and it is strongly discouraged to add any new functionality in this version. The idea behind this is to keep it as small as possible. The C language has been chosen for this version, and I think it is meaningful to leave it like that. 
+
+If you want more functionalities, go have a look at "version 2", and subsequents...
 
 ## Example1: displaying a message every 100ms
 
