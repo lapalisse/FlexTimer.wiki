@@ -17,7 +17,7 @@ I believe you will find it simple to use and flexible enough for most needs.
     void setup() {
         FT_init();
     
-        FT_insert_timer(100, RUN_FOREVER, &do_it, NULL);
+        FT_insert_timer(100, FT_RUN_FOREVER, &do_it, NULL);
     }
     
     void loop() {
@@ -37,8 +37,8 @@ I believe you will find it simple to use and flexible enough for most needs.
     void setup() {
         FT_init();
 
-        FT_insert_timer(100, RUN_FOREVER, &do_it, msg1);
-        FT_insert_timer(33, RUN_FOREVER, &do_it, msg2);
+        FT_insert_timer(100, FT_RUN_FOREVER, &do_it, msg1);
+        FT_insert_timer(33, FT_RUN_FOREVER, &do_it, msg2);
     }
     
     void loop() {
