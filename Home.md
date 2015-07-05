@@ -9,7 +9,7 @@ If you want more functionalities, go have a look at "version 2", or C++ oriented
 
 ## Example1: displaying a message every 100ms
 
-`    void do_it() {
+`    void do_it() {`
         printf("Message every 100ms\n");
     }
     
@@ -21,7 +21,7 @@ If you want more functionalities, go have a look at "version 2", or C++ oriented
     
     void loop() {
         FT_check_and_do();
-    }`
+    }
 
 ## Example2: two different messages with a parameter
 
