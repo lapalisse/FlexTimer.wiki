@@ -13,7 +13,7 @@ If you want more functionalities, go have a look at "version 2", or C++ oriented
     }
     
     void setup() {
-        FT_init_timers();
+        FT_init();
     
         FT_insert_timer(100, RUN_FOREVER, &do_it, NULL);
     }
@@ -33,7 +33,7 @@ If you want more functionalities, go have a look at "version 2", or C++ oriented
     char msg2[] = "Salut";
     
     void setup() {
-        FT_init_timers();
+        FT_init();
 
         FT_insert_timer(100, RUN_FOREVER, &do_it, msg1);
         FT_insert_timer(33, RUN_FOREVER, &do_it, msg2);
@@ -58,7 +58,7 @@ If you want more functionalities, go have a look at "version 2", or C++ oriented
     }
     
     void setup() {
-        FT_init_timers();
+        FT_init();
         
         FT_insert_timer(1000, FT_RUN_FOREVER, &blink, NULL);
     }
@@ -92,7 +92,7 @@ If you want more functionalities, go have a look at "version 2", or C++ oriented
         LED leds[N];
         int i;
         
-        FT_init_timers(); 
+        FT_init(); 
         
         for (i = 0; i < N; i++) {
             leds[i].state = 0;
