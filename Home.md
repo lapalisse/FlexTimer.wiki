@@ -6,9 +6,10 @@ Version 1 of the FlexTimer library is meant for the Arduino environment. It is e
 
 If you want more functionalities, go have a look at "version 2", or C++ oriented versions...
 
+
 ## Example1: displaying a message every 100ms
 
-    void do_it() {
+`    void do_it() {
         printf("Message every 100ms\n");
     }
     
@@ -20,7 +21,7 @@ If you want more functionalities, go have a look at "version 2", or C++ oriented
     
     void loop() {
         FT_check_and_do();
-    }
+    }`
 
 ## Example2: two different messages with a parameter
 
