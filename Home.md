@@ -7,7 +7,7 @@
     }
     
     void setup() {
-        init_timers();
+        FT_init_timers();
     
         FT_insert_timer(100, RUN_FOREVER, &do_it, NULL);
     }
@@ -18,21 +18,21 @@
 
 ## Example2: two different messages with a parameter
 
-void do_it(void* param) {
-     char* msg = (char*)param;
-     printf("Message: %s\n", msg);
-}
+    void do_it(void* param) {
+        char* msg = (char*)param;
+        printf("Message: %s\n", msg);
+    }
+    
+    char msg1[] = "Bonjour";
+    char msg2[] = "Salut";
+    
+    void setup() {
+        FT_init_timers();
 
-static char msg1[] = "Bonjour";
-static char msg2[] = "Salut";
-
-void setup() {
-    FT_init_timers();
-
-    FT_insert_timer(100, RUN_FOREVER, &do_it, &msg1);
-    FT_insert_timer(33, RUN_FOREVER, &do_it, &msg2);
-}
-
-void loop() {
-    FT_check_for_interrupts();
-}
+        FT_insert_timer(100, RUN_FOREVER, &do_it, &msg1);
+        FT_insert_timer(33, RUN_FOREVER, &do_it, &msg2);
+    }
+    
+    void loop() {
+        FT_check_for_interrupts();
+    }
