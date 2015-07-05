@@ -13,7 +13,7 @@
     }
     
     void loop() {
-        FT_check_for_interrupts();
+        FT_check_and_do();
     }
 
 ## Example2: two different messages with a parameter
@@ -34,5 +34,29 @@
     }
     
     void loop() {
-        FT_check_for_interrupts();
+        FT_check_and_do();
+    }
+
+## Arduino classic example
+
+    int led = 13;
+    int state = 0;
+    
+    void blink() {
+        if (state == 0) {
+            digitalWrite(led, HIGH);
+        } else {
+            digitalWrite(led, LOW);
+        }
+        state = 1 - state;
+    }
+    
+    void setup() {
+        FT_init_timers();
+        
+        FT_insert_timer(1000, FT_RUN_FOREVER, &blink, NULL);
+    }
+    
+    void loop() {
+        FT_wait_and_do();
     }
