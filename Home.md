@@ -29,8 +29,8 @@
     void setup() {
         FT_init_timers();
 
-        FT_insert_timer(100, RUN_FOREVER, &do_it, &msg1);
-        FT_insert_timer(33, RUN_FOREVER, &do_it, &msg2);
+        FT_insert_timer(100, RUN_FOREVER, &do_it, msg1);
+        FT_insert_timer(33, RUN_FOREVER, &do_it, msg2);
     }
     
     void loop() {
