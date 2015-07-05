@@ -2,19 +2,19 @@
 
 ## Example1: displaying a message every 100ms
 
- void do_it() {
-  printf("Message every 100ms\n");
- }
-
-void setup() {
-    init_timers();
-
-    FT_insert_timer(100, RUN_FOREVER, &do_it, NULL);
-}
-
-void loop() {
-    FT_check_for_interrupts();
-}
+    void do_it() {
+        printf("Message every 100ms\n");
+    }
+    
+    void setup() {
+        init_timers();
+    
+        FT_insert_timer(100, RUN_FOREVER, &do_it, NULL);
+    }
+    
+    void loop() {
+        FT_check_for_interrupts();
+    }
 
 ## Example2: two different messages with a parameter
 
