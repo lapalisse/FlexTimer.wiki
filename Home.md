@@ -1,8 +1,8 @@
 # Getting Started with version 1.0
 
-Version 1 of the FlexTimer library is meant for the Arduino environment. It is extremely simple, yet powerful. It's aim is to facilitate the handling of repeating tasks, and do this in an elegant way.
+Version 1 of the FlexTimer library is meant for the Arduino environment. It is extremely simple, yet powerful. It's aim is to facilitate the handling of repeating tasks, and do this in an elegant way by hiding all the difficulties (like time value going back to zero).
 
-"Version 1" has a limited set of functionalities, and it is strongly discouraged to add any new functionality to this version. The idea behind this is to keep it as small as possible. The C language has been chosen for this version, and I think it is meaningful to leave it like that. 
+"Version 1" has a limited set of functionalities, and it is strongly discouraged to add any new functionality to this version. The idea behind this is to keep it as small as possible. The C language has been chosen for this version, and I think it is meaningful to leave it like that. The algorithm used has a few limitations, but it has been a choice mainly driven by simplicity.
 
 If you want more functionalities, go have a look at "version 2", or C++ oriented versions...
 
@@ -106,3 +106,5 @@ If you want more functionalities, go have a look at "version 2", or C++ oriented
         FT_wait_and_do();
     }
     // Now, try to do this without this library, and you'll understand...
+
+[About the author](About_the_author)
