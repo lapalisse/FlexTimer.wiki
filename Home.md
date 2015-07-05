@@ -6,6 +6,7 @@ Version 1 of the FlexTimer library is meant for the Arduino environment. It is e
 
 If you want more functionalities, go have a look at "version 2", or C++ oriented versions...
 
+I believe you will find it simple to use and flexible enough for most needs.
 
 ## Example1: displaying a message every 100ms
 
