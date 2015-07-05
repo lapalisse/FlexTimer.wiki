@@ -104,3 +104,4 @@ If you want more functionalities, go have a look at "version 2", and subsequents
     void loop() {
         FT_wait_and_do();
     }
+    // Now, try to do this without this library, and you'll understand...
