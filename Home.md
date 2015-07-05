@@ -9,11 +9,11 @@ void do_it() {
 void setup() {
     init_timers();
 
-    insert_timer(100, RUN_FOREVER, &do_it, NULL);
+    FT_insert_timer(100, RUN_FOREVER, &do_it, NULL);
 }
 
 void loop() {
-    check_for_interrupts();
+    FT_check_for_interrupts();
 }
 
 ## Example2: two different messages with a parameter
@@ -27,11 +27,12 @@ static char msg1[] = "Bonjour";
 static char msg2[] = "Salut";
 
 void setup() {
-    init_timers();
+    FT_init_timers();
 
-    insert_timer(100, RUN_FOREVER, &do_it, &msg1);
-    insert_timer(33, RUN_FOREVER, &do_it, &msg2);}
+    FT_insert_timer(100, RUN_FOREVER, &do_it, &msg1);
+    FT_insert_timer(33, RUN_FOREVER, &do_it, &msg2);
+}
 
 void loop() {
-    check_for_interrupts();
+    FT_check_for_interrupts();
 }
