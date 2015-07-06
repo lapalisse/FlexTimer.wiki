@@ -69,6 +69,35 @@ I believe you will find it simple to use and flexible enough for most needs.
         FT_wait_and_do();
     }
 
+## Arduino not so classic LED example
+
+Every 3 seconds, blink 10 times during one second! Note the use of the constant FT_ONE_SECOND: this value is independant of the length of the time unit used...
+
+    int led = 13;
+    int state = 0;
+    
+    void blink() {
+        if (state == 0) {
+            digitalWrite(led, HIGH);
+        } else {
+            digitalWrite(led, LOW);
+        }
+        state = 1 - state;
+    }
+    
+    void blink_10_times_during_one_second() {
+        FT_insert_timer(FT_ONE_SECOND/20, 20, &blink, NULL);
+    }
+    
+    void setup() {
+        FT_init();
+        
+        FT_insert_timer(3*FT_ONE_SECOND, FT_RUN_FOREVER, &blink_10_times_during_one_second, NULL);
+    }
+    
+    void loop() {
+        FT_wait_and_do();
+    }
 
 ## Arduino many LEDs at random speeds example
 
