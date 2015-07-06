@@ -26,6 +26,8 @@ I believe you will find it simple to use and flexible enough for most needs.
 
 ## Example2: two different messages with a parameter
 
+Note the use of the function FT_sleep_and_do() instead of FT_check_and_do(): this one does a sleep, until it's time to do something: the calculation of the duration of the sleep is automatic and supposedly optimal, yet it is still simple.
+
     void do_it(void* param) {
         char* msg = (char*)param;
         printf("Message: %s\n", msg);
@@ -42,7 +44,7 @@ I believe you will find it simple to use and flexible enough for most needs.
     }
     
     void loop() {
-        FT_check_and_do();
+        FT_sleep_and_do();
     }
 
 ## Arduino classic LED example
