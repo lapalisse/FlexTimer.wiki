@@ -128,7 +128,7 @@ Every 3 seconds, blink 10 times during one second! Note the use of the constant 
         for (i = 0; i < N; i++) {
             leds[i].state = 0;
             leds[i].pin = 13 + i;
-            FT_insert_timer(random(1000), FT_RUN_FOREVER, &blink, leds[i]);
+            FT_insert_timer(random(1, FT_ONE_SECOND), FT_RUN_FOREVER, &blink, leds[i]);
         }
     }
     
@@ -136,5 +136,55 @@ Every 3 seconds, blink 10 times during one second! Note the use of the constant 
         FT_wait_and_do();
     }
     // Now, try to do this without this library, and you'll understand...
+    // And, it handles 32-bit overflow automatically!
+
+
+## Arduino many LEDs + change the speed of blinking every 3 seconds!
+
+    typedef struct LED {
+        int pin;
+        int state;
+    } LED;
+    
+    void blink(void* param) {
+        LED led = (LED*)param;
+
+        if (led->state == 0) {
+            digitalWrite(led->pin, HIGH);
+        } else {
+            digitalWrite(led->pin, LOW);
+        }
+        led->state = 1 - led->state;
+    }
+    
+    const int N = 10;
+    
+    void change_speeds(void* param) {
+        FT_timer *timer = (FT_timer_t)param;
+
+        for (int i = 0; i < N; i++) {
+            timer->delay = random(1, FT_ONE_SECOND);
+        }
+    }
+    
+    void setup() {
+        LED leds[N];
+        FT_timer_t timers[N];
+        int i;
+        
+        FT_init(); 
+        
+        for (i = 0; i < N; i++) {
+            leds[i].state = 0;
+            leds[i].pin = 13 + i;
+            timers[i] = FT_insert_timer(random(1, FT_ONE_SECOND), FT_RUN_FOREVER, &blink, leds[i]);
+        }
+        
+        FT_insert_timer(3*FT_ONE_SECOND, FT_RUN_FOREVER, &change_speeds, timers);
+    }
+    
+    void loop() {
+        FT_wait_and_do();
+    }
 
 [About the author](About_the_author)
