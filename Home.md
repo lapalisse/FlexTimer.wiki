@@ -188,4 +188,29 @@ Every 3 seconds, blink 10 times during one second! Note the use of the constant 
         FT_wait_and_do();
     }
 
+
+## Arduino pass an int
+    
+    void blink(void* param) {
+        int led = &((int*)param);
+
+       ???
+    }
+    
+    void setup() {
+        LED leds[N];
+        FT_timer_t timers[N];
+        int int_value = 5;
+        
+        FT_init(); 
+        
+        timers[i] = FT_insert_timer(random(1, FT_ONE_SECOND), FT_RUN_FOREVER, &blink, &int_value);
+        
+        FT_insert_timer(3*FT_ONE_SECOND, FT_RUN_FOREVER, &change_speeds, timers);
+    }
+    
+    void loop() {
+        FT_wait_and_do();
+    }
+
 [About the author](About_the_author)
