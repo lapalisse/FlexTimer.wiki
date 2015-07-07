@@ -49,16 +49,15 @@ Note the use of the function FT_sleep_and_do() instead of FT_check_and_do(): thi
 
 ## Arduino classic LED example
 
-    int led = 13;
-    int state = 0;
+    int ledState = LOW;
     
     void blink() {
-        if (state == 0) {
-            digitalWrite(led, HIGH);
+        if (ledState == LOW) {
+            ledState = HIGH;
         } else {
-            digitalWrite(led, LOW);
+            ledState = LOW;
         }
-        state = 1 - state;
+        digitalWrite(13, ledState);
     }
     
     void setup() {
