@@ -1,3 +1,7 @@
+# Introduction
+
+Why did I do this library?
+
 # Getting Started with version 1.0
 
 Version 1 of the FlexTimer library is meant for the Arduino environment. It is extremely simple, yet powerful. It's aim is to facilitate the handling of repeating tasks, and do this in an elegant way by hiding all the difficulties (like time value going back to zero).
