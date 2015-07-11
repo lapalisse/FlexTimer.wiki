@@ -1,8 +1,8 @@
 # Introduction
 
-Why did I do this library?
+Why did I do this library? I was looking at a simple ways to do repeating actions on Arduino systems (or Unix), but couldn't really find anything powerful enough for my needs. There are tons of bits of software doing this though, in different ways. I like simplicity, and power, and also I don't like to think about complicated things (like 32 bits overflow!), so these were the main constraints that drove me. I hope you'll find it useful.
 
-You may also think that software timers is inefficient nowadays, as we have multi-core systems, but when you think of it, it is not. Software timers are simple, and the fact that you do the difficult part in one thread makes it easier to write your code. Multi-threaded code can be tricky to write and extremely tricky to test and debug. And you can still move the heavy stuff out of the main look, in a parallel thread if you need.
+You may also think that software timers is inefficient nowadays, as we have multi-core systems, but when you think of it, it is not. Software timers are simple, and the fact that you do the difficult part in one thread makes it easier to write your code. Multi-threaded code can be tricky to write and extremely tricky to test and debug. And you can still move the heavy stuff out of the main loop, in one or several parallel threads if you need.
 
 Software timers is probably a very good way to handle user side interrupts; it won't be real-time that's true, but can be pretty close to real-time, and won't consume too much cpu time if you use a sleep function in your main loop.
 
