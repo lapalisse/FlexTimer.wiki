@@ -217,6 +217,25 @@ Every 3 seconds, blink 10 times during one second! Note the use of the constant 
         FT_wait_and_do();
     }
 
+## Arduino infinite timer stopping
+    
+    void blink(void* param) {
+        if (???) {
+            t->repeat = 0;
+        }
+    }
+    
+    void setup() {
+        int n = 100000;
+        
+        FT_init(); 
+        
+        FT_insert_timer(3*FT_ONE_SECOND, FT_RUN_FOREVER, &stop_after_1000, NULL);
+    }
+    
+    void loop() {
+        FT_wait_and_do();
+    }
 
 
 [About the author](About_the_author)
