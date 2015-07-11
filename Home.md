@@ -286,6 +286,18 @@ What if you want a faster library? There are simple ways to make this library fa
 
 If you have a very big number of timers being active at the same time, you can also reimplement the push_timer function. Basically it implements a chained list on all timers, and we insert timers in this list at a proper location. Simply put, a B-Tree or something equivalent may be faster, again, if you have many timers... If this is needed, get in contact with me.
 
-[Advanced](/advanced)
+# Max number of timers
+
+In flextimer.h, you'll find a constant that's defined:
+
+    #define FT_MAX_NUMBER_OF_TIMERS (10)
+
+You can easily modify this constant to authorize more timers at the same time. 
+
+    #define FT_MALLOC
+    //#define FT_
+    //#define FT_
+
+These defines are there to choose the way memory allocation will be done. Remember, on Arduino systems, malloc is discouraged.
 
 [About the author](About_the_author)
