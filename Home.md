@@ -2,6 +2,10 @@
 
 Why did I do this library?
 
+You may also think that software timers is inefficient nowadays, as we have multi-core systems, but when you think of it, it is not. Software timers are simple, and the fact that you do the difficult part in one thread makes it easier to write your code. Multi-threaded code can be tricky to write and extremely tricky to test and debug. And you can still move the heavy stuff out of the main look, in a parallel thread if you need.
+
+Software timers is probably a very good way to handle user side interrupts; it won't be real-time that's true, but can be pretty close to real-time, and won't consume too much cpu time if you use a sleep function in your main loop.
+
 # Getting Started with version 1.0
 
 Version 1 of the FlexTimer library is meant for the Arduino environment. It is extremely simple, yet powerful. It's aim is to facilitate the handling of repeating tasks, and do this in an elegant way by hiding all the difficulties (like time value going back to zero).
@@ -234,8 +238,50 @@ Every 3 seconds, blink 10 times during one second! Note the use of the constant 
     }
     
     void loop() {
-        FT_wait_and_do();
+        FT_sleep_and_do();
     }
 
+# Other granularities
+
+You probably noticed that this library is using milliseconds as the base time unit. This is the default, and it can be changed, but you'll have to recompile. When you recompile, check flextimer.h for these defines, and comment the "MS" line, then uncomment the "US" line.
+
+    //#define FT_ARDUINO_MS
+    #define FT_ARDUINO_US
+    //#define FT_ARDUINO_SECOND
+
+Recompile, that's it you have a microsecond granularity. Please note that the constant FT_ONE_SECOND will now be valued by 1000000. If you use this constant in your program instead of fixed numbers ("1000"), you won't need to make any modification to your program.
+
+A good idea is to always base your delays on these constants, like:
+
+    // Do some stuff
+    int one_tenth_of_a_second = FT_ONE_SECOND/10;
+
+There is no current nanosecond implementation, but we'll add it as soon as we have interesting Arduino time functions working at this level.
+
+You can also have a one second granularity, but I don't find it that interesting for what I do. Well, it exists, and if it's meaningful to you, it's there for you to use it.
+
+# 32-bit?
+
+You may have noticed that all timers are using 32 bits wide integers. This is the default, and it can't be changed easily, as the system functions use this size.
+
+Please note, there are functions provided to handle very long times, and this is done with 64 bits integers, but it's something like an extension of the 32 bits timers.
+
+# Other platforms
+
+This library is meant for the Arduino systems. That said, it works very well with Unix too. You can recompile it, for Unix with the granularity that you want.
+
+    //#define FT_UNIX_MS
+    //#define FT_UNIX_US
+    //#define FT_UNIX_SECOND
+
+Now, if you want use this library on other systems, it's probably easy to adapt, but this is no every day 
+
+# Optimization
+
+What if you want a faster library? There are simple ways to make this library faster. You can remove the FT_PARANOIA define and recompile it. This will remove some extra checks, used to detect bad situations, and double-checking of values and the limits they should be within.
+
+    //#define FT_PARANOIA
+
+If you have a very big number of timers being active at the same time, you can also reimplement the push_timer function. Basically it implements a chained list on all timers, and we insert timers in this list at a proper location. Simply put, a B-Tree or something equivalent may be faster, again, if you have many timers... If this is needed, get in contact with me.
 
 [About the author](About_the_author)
