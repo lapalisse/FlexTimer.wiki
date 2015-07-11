@@ -260,6 +260,8 @@ There is no current nanosecond implementation, but we'll add it as soon as we ha
 
 You can also have a one second granularity, but I don't find it that interesting for what I do. Well, it exists, and if it's meaningful to you, it's there for you to use it.
 
+It is also possible to add fancy granularities, like having the smallest time unit being 250ms, for example. This can be interesting if you want the full 32 bits span of integers (for delays) for your timers, and still have a reasonably small time unit. You can also use it for more precise timers, like say having a 10ms precision and working at ms practically will have your ticks be more precise.
+
 # 32-bit?
 
 You may have noticed that all timers are using 32 bits wide integers. This is the default, and it can't be changed easily, as the system functions use this size.
@@ -274,7 +276,7 @@ This library is meant for the Arduino systems. That said, it works very well wit
     //#define FT_UNIX_US
     //#define FT_UNIX_SECOND
 
-Now, if you want use this library on other systems, it's probably easy to adapt, but this is no every day 
+Now, if you want use this library on other systems, it's probably easy to adapt, but this is no every day project. You may first have a look at how FT_ARDUINO_MS is implemented, then try locate the different parts where this define is used. This may probably be enough to manage your new system! You may also come back to me, for advice...
 
 # Optimization
 
