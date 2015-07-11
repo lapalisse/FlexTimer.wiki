@@ -286,4 +286,6 @@ What if you want a faster library? There are simple ways to make this library fa
 
 If you have a very big number of timers being active at the same time, you can also reimplement the push_timer function. Basically it implements a chained list on all timers, and we insert timers in this list at a proper location. Simply put, a B-Tree or something equivalent may be faster, again, if you have many timers... If this is needed, get in contact with me.
 
+[Advanced](/advanced)
+
 [About the author](About_the_author)
