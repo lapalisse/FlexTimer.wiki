@@ -264,7 +264,9 @@ It is also possible to add fancy granularities, like having the smallest time un
 
 # 32-bit?
 
-You may have noticed that all timers are using 32 bits wide integers. This is the default, and it can't be changed easily, as the system functions use this size.
+You may have noticed that all timers are using 32 bits wide integers. This is the default, and it can't be changed easily, as the "system" functions use this size.
+
+It is assumed that when the timer reaches 2^32-1, the next value will be 0. It is relatively easy to change this 32 bit limit to another power of 2, but a little bit more complicated if your timer is not aligned on powers of two (like if the final value is say 1000000 for example): in that case, you'll have to modify the code.
 
 Please note, there are functions provided to handle very long times, and this is done with 64 bits integers, but it's something like an extension of the 32 bits timers.
 
